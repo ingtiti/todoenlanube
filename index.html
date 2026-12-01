@@ -165,7 +165,6 @@
     </div>
     <div id="formbox">
       <div class="formcard">
-        <h3>Agenda tu diagnóstico gratuito</h3>
         <!-- Formulario de Zoho Forms -->
         <iframe id="ziframe_792280" class="zoho" aria-label='Agenda tu diagnóstico gratuito' title="Agenda tu diagnóstico gratuito" frameborder="0" loading="lazy"
           src='https://forms.zohopublic.com/titiapps/form/TodoenlaNube/formperma/bIQZkYDQXUM3C7Wa6f_oIToXfd51Zy5j9raorlN77II'></iframe>
@@ -180,6 +179,18 @@
               f.src = src + (src.indexOf('?') > 0 ? '&' : '?') + 'referrername=' + encodeURIComponent(rfr);
             }
           } catch (e) {}
+
+          /* Zoho avisa la altura real del formulario: ajustamos el iframe para que no haya scroll */
+          window.addEventListener('message', function (ev) {
+            try {
+              if (!/zohopublic\.com$/.test(new URL(ev.origin).hostname)) return;
+              if (typeof ev.data !== 'string') return;
+              var parts = ev.data.split('|');
+              if (parts.length < 2) return;
+              var h = parseInt(parts[1], 10);
+              if (h > 100) document.getElementById('ziframe_792280').style.height = (h + 15) + 'px';
+            } catch (e) {}
+          }, false);
         })();
         </script>
         <p class="or">o si prefieres, escríbenos directo</p>
