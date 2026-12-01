@@ -181,5 +181,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   form{padding:30px 22px}.pain,.pillar{padding:34px 28px}
   footer .wrap{justify-content:center;text-align:center}
 }
-@media (max-width:640px){.partner{display:none}}
+@media (max-width:640px){
+  .partner{display:none}
+  /* nav más compacto */
+  .wrap{padding:0 16px}
+  nav .wrap{height:64px;gap:12px}
+  .brand .logo{height:34px}
+  nav .btn.sm{padding:9px 16px;font-size:13px;white-space:nowrap}
+  /* formulario: menos relleno para que Zoho tenga ancho */
+  .formcard{padding:18px 6px 22px;border-radius:24px}
+  .formcard .or,.formcard .btn{margin-left:12px;margin-right:12px}
+  .formcard .btn{width:calc(100% - 24px)!important}
+  .zoho{height:660px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
