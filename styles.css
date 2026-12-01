@@ -1,6 +1,6 @@
 :root{
   --bg:#F2EDE2; --card:#FFFFFF; --ink:#141414; --brown:#4A2C0D; --muted:#5E564B;
-  --blue:#1535C4; --navy:#0B1E8F; --navy-ink:#fff; --btn:#4A2C0D; --btn-ink:#fff;
+  --blue:#0A41AF; --navy:#0A41AF; --navy-ink:#fff; --btn:#4A2C0D; --btn-ink:#fff;
   --line:#DDD4C3; --soft:#E9E1D1; --wa:#1FA855; --ok:#1B8A4B;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   color-scheme:light;
@@ -95,9 +95,15 @@ h1 em{font-style:normal;color:var(--blue)}
 .head{text-align:center;max-width:760px;margin:0 auto 64px}
 .head h2{font-size:clamp(30px,4vw,48px);color:var(--brown)}
 .head p{margin-top:20px;color:var(--muted);font-weight:300;font-size:18px}
+/* título visual en <span> y descripción en <h2> (mismo aspecto que antes) */
+.head .t{display:block;font-size:clamp(30px,4vw,48px);color:var(--brown);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.head .d{display:block;margin-top:20px;color:var(--muted);font-weight:300;font-size:18px;line-height:1.6;letter-spacing:0}
 
 .mini{width:88px;height:59px;margin:0 auto 20px;display:block;fill:none;stroke:var(--brown);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mini use{stroke:var(--brown);fill:none}
+.mini-cup{width:auto;height:104px;stroke-width:5;overflow:visible}
+.mini-cup .thin{stroke-width:3.4}
+.mini-cup .cupfill{fill:var(--bg)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .pain{background:var(--card);border-radius:28px;padding:44px 40px}
