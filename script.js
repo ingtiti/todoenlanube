@@ -5,7 +5,13 @@ var WA_TEXT = 'Hola, quiero mi assessment gratuito de seguridad Microsoft';
 (function () {
   /* WhatsApp: todos los enlaces con data-wa */
   var wa = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT);
-  document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa; });
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    a.href = wa;
+    /* LinkedIn: conversión al hacer clic en WhatsApp */
+    a.addEventListener('click', function () {
+      try { window.lintrk && window.lintrk('track', { conversion_id: 31338780 }); } catch (e) {}
+    });
+  });
 
   /* Animación de la pantalla: "Security" → "OK" escribiéndose */
   var typed = document.getElementById('typed');
